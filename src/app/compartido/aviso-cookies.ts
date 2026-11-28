@@ -83,7 +83,10 @@ import { ConsentimientoService } from './consentimiento.service';
               <div class="aviso-tipo">
                 <div>
                   <strong>Analíticas</strong>
-                  <span>Google Analytics: qué páginas se visitan y cómo se llega a la web.</span>
+                  <span
+                    >Google Analytics y PostHog: qué páginas se visitan, cómo se llega a la web y
+                    qué falla. Lo que escribes en los formularios nunca se graba.</span
+                  >
                 </div>
                 <em>Con tu permiso</em>
               </div>

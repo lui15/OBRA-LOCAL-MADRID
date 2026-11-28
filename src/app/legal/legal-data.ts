@@ -38,6 +38,7 @@ export const LEGAL: {
     'EmailJS: envío del aviso por correo de cada solicitud.',
     'WhatsApp (Meta): solo si decides escribirnos o enviarnos tu solicitud o tus fotos por WhatsApp.',
     'Google Analytics (Google): estadísticas de visitas a la web, solo si aceptas las cookies analíticas.',
+    'PostHog (PostHog Inc., servidores en la UE): estadísticas de uso y detección de fallos, solo si aceptas las cookies analíticas.',
   ],
   /** Comunicación de datos necesaria para prestar el servicio. */
   comunicacion:

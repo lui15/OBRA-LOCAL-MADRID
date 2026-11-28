@@ -86,7 +86,7 @@ const TITULOS: Record<TipoLegal, { titulo: string; path: string }> = {
 
         <h2>Qué cookies usamos</h2>
         <p>
-          <strong>Cookies analíticas de Google Analytics.</strong> Solo se activan si pulsas
+          <strong>Cookies analíticas de Google Analytics y PostHog.</strong> Solo se activan si pulsas
           «Aceptar» en el aviso de cookies. Nos ayudan a saber qué páginas interesan más y a contar
           las solicitudes de presupuesto. No enviamos a Google tu nombre, tu teléfono, tu correo ni
           tu dirección.
@@ -97,6 +97,7 @@ const TITULOS: Record<TipoLegal, { titulo: string; path: string }> = {
             <strong>_ga_*</strong>: mantiene el estado de la sesión. Dura hasta 2 años. Es de
             Google.
           </li>
+          <li><strong>ph_*</strong> (de PostHog, servidores en la UE): distingue visitantes y guarda la sesión para ver cómo se usa la web y qué falla (por ejemplo, botones que no responden). Puede grabar la sesión, pero tapa todo lo que escribes en los formularios. Dura hasta 1 año.</li>
         </ul>
         <p>
           <strong>Preferencia de cookies.</strong> Guardamos tu decisión en el almacenamiento local
@@ -107,7 +108,7 @@ const TITULOS: Record<TipoLegal, { titulo: string; path: string }> = {
         <h2>Cómo cambiar tu decisión</h2>
         <p>
           Puedes cambiarla en cualquier momento con el enlace «Configurar cookies» del pie de la
-          página. Si rechazas, se borran las cookies de Google Analytics de este sitio. También
+          página. Si rechazas, se borran las cookies de Google Analytics y PostHog de este sitio. También
           puedes eliminarlas desde la configuración de tu navegador.
         </p>
 

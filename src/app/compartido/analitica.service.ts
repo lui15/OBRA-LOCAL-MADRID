@@ -50,6 +50,7 @@ export class AnaliticaService {
       nombre,
       parametros,
     );
+    if (nombre !== 'page_view') void this.consentimiento.posthog().then((ph) => ph?.capture(nombre, parametros));
   }
 
   /** El título ya es el de la nueva ruta: SeoService lo actualiza al crear la página. */

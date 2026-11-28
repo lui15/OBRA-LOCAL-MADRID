@@ -1,6 +1,13 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 
+/**
+ * PostHog (servidores de la UE): visitas, mapas de clics y grabaciones de sesión para ver qué falla.
+ * Es la clave pública del proyecto (está pensada para ir en la web). Vacía = PostHog apagado.
+ */
+export const POSTHOG_KEY = '';
+export const POSTHOG_HOST = 'https://eu.i.posthog.com';
+
 export const GA_ID = 'G-QGL3Q34JEM';
 
 type Decision = 'aceptada' | 'rechazada';
@@ -66,6 +73,7 @@ export class ConsentimientoService {
     if (!ventana) return;
 
     ventana[`ga-disable-${GA_ID}`] = false;
+    void this.posthog().then((ph) => ph?.opt_in_capturing());
 
     if (!this.analiticaCargada) {
       this.analiticaCargada = true;
@@ -88,7 +96,29 @@ export class ConsentimientoService {
     this.analiticaActiva.set(true);
   }
 
+  private posthogListo: Promise<import('posthog-js').PostHog | null> | null = null;
+
+  /** Carga PostHog solo con consentimiento y solo en el navegador. Las grabaciones tapan todo lo que se escribe. */
+  posthog(): Promise<import('posthog-js').PostHog | null> {
+    if (!POSTHOG_KEY || !this.doc.defaultView) return Promise.resolve(null);
+    this.posthogListo ??= import('posthog-js')
+      .then(({ default: ph }) => {
+        ph.init(POSTHOG_KEY, {
+          api_host: POSTHOG_HOST,
+          person_profiles: 'identified_only',
+          capture_pageview: 'history_change',
+          capture_pageleave: true,
+          capture_exceptions: true,
+          session_recording: { maskAllInputs: true, maskTextSelector: '[data-privado]' },
+        });
+        return ph;
+      })
+      .catch(() => null);
+    return this.posthogListo;
+  }
+
   private desactivarAnalitica(): void {
+    if (this.posthogListo) void this.posthogListo.then((ph) => { ph?.stopSessionRecording(); ph?.opt_out_capturing(); });
     const ventana = this.doc.defaultView as VentanaGa | null;
     if (ventana) ventana[`ga-disable-${GA_ID}`] = true;
     this.analiticaActiva.set(false);
@@ -98,7 +128,7 @@ export class ConsentimientoService {
     const nombres = this.doc.cookie
       .split(';')
       .map((cookie) => cookie.split('=')[0].trim())
-      .filter((nombre) => /^(_ga|_gid|_gat)/.test(nombre));
+      .filter((nombre) => /^(_ga|_gid|_gat|ph_)/.test(nombre));
 
     for (const nombre of nombres) {
       for (const dominio of dominios) {
