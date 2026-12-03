@@ -29,6 +29,12 @@ export const routes: Routes = [
     loadComponent: () => import('./proyectos/proyecto-page').then((m) => m.ProyectoPage),
   },
   {
+    path: 'gracias',
+    pathMatch: 'full',
+    // Tras enviar el formulario. Para medir conversiones; noindex y fuera del sitemap.
+    loadComponent: () => import('./gracias/gracias-page').then((m) => m.GraciasPage),
+  },
+  {
     path: 'aviso-legal',
     loadComponent: () => import('./legal/legal-page').then((m) => m.LegalPage),
     data: { tipo: 'aviso' },

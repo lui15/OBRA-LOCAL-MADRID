@@ -36,6 +36,8 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () =>
       (await import('./combinaciones/indice.generado')).COMBOS.map((c) => ({ servicio: c.servicio, zona: c.zona })),
   },
+  // Tras enviar el formulario (conversiones de Google Ads y Meta). noindex y fuera del sitemap.
+  { path: 'gracias', renderMode: RenderMode.Prerender },
   { path: 'aviso-legal', renderMode: RenderMode.Prerender },
   { path: 'politica-privacidad', renderMode: RenderMode.Prerender },
   { path: 'politica-cookies', renderMode: RenderMode.Prerender },

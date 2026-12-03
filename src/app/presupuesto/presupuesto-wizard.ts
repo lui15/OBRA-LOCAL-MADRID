@@ -13,9 +13,10 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { AnaliticaService } from '../compartido/analitica.service';
+import { guardarGracias } from '../gracias/gracias-page';
 import { CALIDADES, Calidad } from '../datos/precios';
 import { ENLACE_TELEFONO, NEGOCIO } from '../datos/contacto';
 import { FICHAS_PUBLICADAS } from '../landing/fichas';
@@ -35,6 +36,7 @@ import {
   erroresPaso,
   estimar,
   explicacionCalidad,
+  lineasProyecto,
   limpiarTelefono,
   nombreCalidad,
   obraDe,
@@ -79,6 +81,7 @@ export class PresupuestoWizard implements OnDestroy {
   private readonly presupuesto = inject(PresupuestoService);
   private readonly envio = inject(PresupuestoEnvioService);
   private readonly analitica = inject(AnaliticaService);
+  private readonly router = inject(Router);
   private readonly esNavegador = isPlatformBrowser(inject(PLATFORM_ID));
 
   private readonly cuerpo = viewChild<ElementRef<HTMLElement>>('cuerpo');
@@ -397,6 +400,20 @@ export class PresupuestoWizard implements OnDestroy {
       void this.envio.avisarPorEmail(respuesta).then((ok) => {
         if (!ok) this.analitica.evento('form_error', { motivo: 'aviso_email_fallido' });
       });
+      // Se pasa a /gracias/: Google Ads y Meta cuentan ahí el contacto. Sin precio: lo ve el cliente.
+      guardarGracias({
+        nombre: d.nombre.trim().split(/\s+/)[0] ?? '',
+        contacto: textoContacto(d.contacto),
+        lineas: [
+          ...lineasProyecto(d).map((l): [string, string] => {
+            const i = l.indexOf(': ');
+            return [l.slice(0, i), l.slice(i + 2)];
+          }),
+          ...(d.mensaje.trim() ? [['Descripción', d.mensaje.trim()] as [string, string]] : []),
+        ],
+      });
+      this.cerrar();
+      void this.router.navigateByUrl('/gracias');
     } catch (error: unknown) {
       console.error('No se pudo guardar la solicitud:', error);
       this.analitica.evento('form_error', { motivo: 'guardado_fallido' });
