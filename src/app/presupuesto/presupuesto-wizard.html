@@ -45,37 +45,18 @@
               <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" /></svg>
             </div>
             <h2 id="pw-titulo" tabindex="-1" data-titulo-paso>¡Gracias, {{ enviado()?.nombre }}!</h2>
-            <p class="pw-exito-texto">Te escribimos por WhatsApp al <strong class="pw-nowrap">{{ enviado()?.telefono }}</strong>.</p>
-            <a
-              class="pw-boton pw-boton-wa"
-              [href]="enviado()?.fotos"
-              target="_blank"
-              rel="noopener"
-              (click)="medirFotos()"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20Z M9 9.5c.2 2.6 2.6 5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2L9 9.5Z" />
-              </svg>
-              Envíanos fotos del espacio por WhatsApp
-            </a>
-            <p class="pw-ayuda">Con fotos preparamos antes el presupuesto y evitamos visitas que no hacen falta.</p>
+            <p class="pw-exito-texto">
+              Hemos recibido tu solicitud. Te contactaremos por
+              <strong>{{ enviado()?.contacto }}</strong> para preparar tu presupuesto.
+            </p>
           </div>
         }
 
         @case ('error') {
           <div class="pw-fallo" role="alert">
             <h2 id="pw-titulo" tabindex="-1" data-titulo-paso>No hemos podido enviar tu solicitud</h2>
-            <p>
-              No se ha perdido nada: puedes volver a intentarlo o enviárnosla por WhatsApp con todo lo que has
-              rellenado.
-            </p>
-            <a class="pw-boton pw-boton-wa" [href]="whatsapp()" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20Z M9 9.5c.2 2.6 2.6 5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2L9 9.5Z" />
-              </svg>
-              Envíala por WhatsApp
-            </a>
-            <button type="button" class="pw-boton pw-boton-secundario" (click)="reintentar()">Volver a intentarlo</button>
+            <p>No se ha perdido nada: revisa tu conexión y vuelve a intentarlo.</p>
+            <button type="button" class="pw-boton pw-boton-principal" (click)="reintentar()">Volver a intentarlo</button>
             <p class="pw-ayuda">
               También puedes llamarnos al <a class="pw-nowrap" [href]="telefonoNegocio">{{ telefonoVisible }}</a>.
             </p>
@@ -200,6 +181,25 @@
                     }
                   </fieldset>
 
+                  <fieldset class="pw-grupo" [class.grupo-error]="errores().tipoInmueble">
+                    <legend>¿Es vivienda o local?</legend>
+                    <div class="pw-chips">
+                      @for (i of inmuebles; track i) {
+                        <button
+                          type="button"
+                          class="pw-chip"
+                          [attr.aria-pressed]="datos().tipoInmueble === i"
+                          (click)="cambiar('tipoInmueble', i)"
+                        >
+                          {{ i }}
+                        </button>
+                      }
+                    </div>
+                    @if (errores().tipoInmueble) {
+                      <p class="pw-error">{{ errores().tipoInmueble }}</p>
+                    }
+                  </fieldset>
+
                   @if (q.comentario) {
                     <div class="pw-grupo">
                       <label class="pw-etiqueta" for="pw-comentario">En pocas palabras (opcional)</label>
@@ -218,10 +218,10 @@
                 }
               }
 
-              <!-- 3. ¿Dónde y cuándo? -->
+              <!-- 3. Dónde, cuándo y contacto -->
               @case (2) {
                 <h2 id="pw-titulo" tabindex="-1" data-titulo-paso>{{ titulos[2] }}</h2>
-                <p class="pw-sub">Trabajamos en Madrid capital y en los municipios de alrededor.</p>
+                <p class="pw-sub">Trabajamos en Madrid capital y en los municipios de alrededor. No compartimos tus datos con nadie.</p>
 
                 <div class="pw-grupo" [class.grupo-error]="errores().zona">
                   <label class="pw-etiqueta" for="pw-zona">Municipio o barrio</label>
@@ -262,30 +262,7 @@
                   }
                 </fieldset>
 
-                <fieldset class="pw-grupo" [class.grupo-error]="errores().tipoInmueble">
-                  <legend>¿Es vivienda o local?</legend>
-                  <div class="pw-chips">
-                    @for (i of inmuebles; track i) {
-                      <button
-                        type="button"
-                        class="pw-chip"
-                        [attr.aria-pressed]="datos().tipoInmueble === i"
-                        (click)="cambiar('tipoInmueble', i)"
-                      >
-                        {{ i }}
-                      </button>
-                    }
-                  </div>
-                  @if (errores().tipoInmueble) {
-                    <p class="pw-error">{{ errores().tipoInmueble }}</p>
-                  }
-                </fieldset>
-              }
 
-              <!-- 4. Contacto -->
-              @case (3) {
-                <h2 id="pw-titulo" tabindex="-1" data-titulo-paso>{{ titulos[3] }}</h2>
-                <p class="pw-sub">Te escribimos por WhatsApp o te llamamos. No compartimos tus datos con nadie más.</p>
 
                 <div class="pw-grupo">
                   <label class="pw-etiqueta" for="pw-nombre">Nombre</label>
@@ -307,60 +284,87 @@
                   }
                 </div>
 
-                <div class="pw-grupo">
-                  <label class="pw-etiqueta" for="pw-telefono">Teléfono</label>
-                  <div class="pw-telefono" [class.invalido]="errores().telefono">
-                    <span aria-hidden="true">+34</span>
-                    <input
-                      id="pw-telefono"
-                      class="pw-campo"
-                      type="tel"
-                      inputmode="tel"
-                      autocomplete="tel"
-                      enterkeyhint="next"
-                      maxlength="16"
-                      placeholder="612 345 678"
-                      aria-label="Teléfono (prefijo +34)"
-                      [value]="datos().telefono"
-                      [attr.aria-invalid]="errores().telefono ? true : null"
-                      [attr.aria-describedby]="errores().telefono ? 'pw-telefono-error' : null"
-                      (input)="cambiar('telefono', texto($event))"
-                      (blur)="validarCampo('telefono')"
-                    />
+                <fieldset class="pw-grupo" [class.grupo-error]="errores().contacto">
+                  <legend>¿Cómo prefieres que te contactemos?</legend>
+                  <p class="pw-ayuda pw-ayuda-arriba">Marca una, varias o todas.</p>
+                  <div class="pw-casillas pw-contacto">
+                    @for (c of contactos; track c.id) {
+                      <label class="pw-casilla">
+                        <input
+                          type="checkbox"
+                          [checked]="datos().contacto.includes(c.id)"
+                          [attr.aria-invalid]="errores().contacto ? true : null"
+                          (change)="alternarContacto(c.id)"
+                        />
+                        <span>{{ c.nombre }}</span>
+                      </label>
+                    }
                   </div>
-                  @if (errores().telefono) {
-                    <p class="pw-error" id="pw-telefono-error">{{ errores().telefono }}</p>
+                  @if (errores().contacto) {
+                    <p class="pw-error">{{ errores().contacto }}</p>
                   }
-                </div>
+                </fieldset>
+
+                @if (pideTelefono()) {
+                  <div class="pw-grupo">
+                    <label class="pw-etiqueta" for="pw-telefono">Teléfono</label>
+                    <div class="pw-telefono" [class.invalido]="errores().telefono">
+                      <span aria-hidden="true">+34</span>
+                      <input
+                        id="pw-telefono"
+                        class="pw-campo"
+                        type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        enterkeyhint="next"
+                        maxlength="16"
+                        placeholder="612 345 678"
+                        aria-label="Teléfono (prefijo +34)"
+                        [value]="datos().telefono"
+                        [attr.aria-invalid]="errores().telefono ? true : null"
+                        [attr.aria-describedby]="errores().telefono ? 'pw-telefono-error' : null"
+                        (input)="cambiar('telefono', texto($event))"
+                        (blur)="validarCampo('telefono')"
+                      />
+                    </div>
+                    @if (errores().telefono) {
+                      <p class="pw-error" id="pw-telefono-error">{{ errores().telefono }}</p>
+                    }
+                  </div>
+                }
+
+                @if (pideCorreo()) {
+                  <div class="pw-grupo">
+                    <label class="pw-etiqueta" for="pw-correo">Correo</label>
+                    <input
+                      id="pw-correo"
+                      class="pw-campo"
+                      type="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      enterkeyhint="next"
+                      maxlength="120"
+                      placeholder="nombre@correo.com"
+                      [value]="datos().correo"
+                      [attr.aria-invalid]="errores().correo ? true : null"
+                      [attr.aria-describedby]="errores().correo ? 'pw-correo-error' : null"
+                      (input)="cambiar('correo', texto($event))"
+                      (blur)="validarCampo('correo')"
+                    />
+                    @if (errores().correo) {
+                      <p class="pw-error" id="pw-correo-error">{{ errores().correo }}</p>
+                    }
+                  </div>
+                }
 
                 <div class="pw-grupo">
-                  <label class="pw-etiqueta" for="pw-correo">Correo <span class="pw-opcional">(opcional)</span></label>
-                  <input
-                    id="pw-correo"
-                    class="pw-campo"
-                    type="email"
-                    inputmode="email"
-                    autocomplete="email"
-                    enterkeyhint="next"
-                    maxlength="120"
-                    [value]="datos().correo"
-                    [attr.aria-invalid]="errores().correo ? true : null"
-                    [attr.aria-describedby]="errores().correo ? 'pw-correo-error' : null"
-                    (input)="cambiar('correo', texto($event))"
-                    (blur)="validarCampo('correo')"
-                  />
-                  @if (errores().correo) {
-                    <p class="pw-error" id="pw-correo-error">{{ errores().correo }}</p>
-                  }
-                </div>
-
-                <div class="pw-grupo">
-                  <label class="pw-etiqueta" for="pw-mensaje">Cuéntanos algo más <span class="pw-opcional">(opcional)</span></label>
+                  <label class="pw-etiqueta" for="pw-mensaje">Descripción <span class="pw-opcional">(opcional)</span></label>
                   <textarea
                     id="pw-mensaje"
                     class="pw-campo"
                     rows="3"
                     maxlength="1000"
+                    placeholder="Cuéntanos lo que quieras de la obra: medidas, estado, lo que te gustaría…"
                     [value]="datos().mensaje"
                     (input)="cambiar('mensaje', texto($event))"
                   ></textarea>
@@ -372,25 +376,10 @@
                   <input id="pw-web" type="text" tabindex="-1" autocomplete="off" (input)="honeypot = texto($event)" />
                 </div>
 
-                <div class="pw-grupo" [class.grupo-error]="errores().privacidad">
-                  <label class="pw-casilla pw-privacidad">
-                    <input
-                      type="checkbox"
-                      [checked]="datos().privacidad"
-                      [attr.aria-invalid]="errores().privacidad ? true : null"
-                      [attr.aria-describedby]="errores().privacidad ? 'pw-privacidad-error' : null"
-                      (change)="cambiar('privacidad', marcado($event))"
-                    />
-                    <span>
-                      He leído y acepto la
-                      <a routerLink="/politica-privacidad/" target="_blank">política de privacidad</a>.
-                    </span>
-                  </label>
-                  @if (errores().privacidad) {
-                    <p class="pw-error" id="pw-privacidad-error">{{ errores().privacidad }}</p>
-                  }
-                </div>
-
+                <p class="pw-legal">
+                  Gratis y sin compromiso. Al enviar aceptas la
+                  <a routerLink="/politica-privacidad/" target="_blank">política de privacidad</a>.
+                </p>
               }
             }
           </div>
@@ -422,9 +411,6 @@
               }
             </button>
           }
-          <a class="pw-wa" [href]="whatsapp()" target="_blank" rel="noopener">
-            ¿Prefieres escribirnos? <strong>Abrir WhatsApp</strong>
-          </a>
         }
       }
     </footer>

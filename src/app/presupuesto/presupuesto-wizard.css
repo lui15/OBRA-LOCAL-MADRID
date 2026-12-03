@@ -684,3 +684,35 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- contacto y aviso legal */
+
+.pw-contacto {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pw-contacto .pw-casilla {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 68px;
+  padding: 8px 4px;
+  font-weight: 700;
+}
+
+.pw-ayuda-arriba {
+  margin: -4px 0 8px;
+  font-size: 13px;
+}
+
+.pw-legal {
+  margin: 8px 0 0;
+  color: #4f5f71;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pw-legal a {
+  color: var(--pw-naranja);
+  font-weight: 700;
+}
