@@ -37,19 +37,19 @@ import { RouterLink } from '@angular/router';
       background: #fff;
     }
     .eyebrow {
-      color: #b84800;
+      color: var(--accent-bronze-dark);
     }
     .titulo {
       margin: 8px 0 6px;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: clamp(20px, 2.2vw, 26px);
       font-weight: 800;
     }
     .texto {
       max-width: 60ch;
       margin: 0;
-      color: #4b5c70;
+      color: var(--text-secondary);
       font-size: 14px;
       line-height: 1.6;
     }

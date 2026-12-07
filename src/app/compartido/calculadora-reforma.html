@@ -1,5 +1,18 @@
 @let e = entrada();
-<div class="calc">
+<div class="calc-shell">
+  <header class="calc-head">
+    <div>
+      <span class="calc-eyebrow">ESTIMACIÓN INSTANTÁNEA</span>
+      <h2 class="calc-titulo">Calcula el rango orientativo de tu reforma</h2>
+    </div>
+    <ol class="calc-pasos" aria-label="Pasos de la calculadora">
+      <li><span>1</span> Superficie y tipo</li>
+      <li><span>2</span> Estancias</li>
+      <li><span>3</span> Calidades</li>
+    </ol>
+  </header>
+
+  <div class="calc">
   <form class="calc-form" (submit)="$event.preventDefault()" aria-label="Datos de tu reforma">
     <label class="campo">
       <span>Metros cuadrados del piso</span>
@@ -100,5 +113,6 @@
       Pide tu presupuesto cerrado <span aria-hidden="true">↗</span>
     </button>
     <p class="nota">{{ nota }}</p>
+  </div>
   </div>
 </div>

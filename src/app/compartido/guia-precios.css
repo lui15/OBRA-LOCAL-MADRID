@@ -55,7 +55,7 @@
 }
 
 .price-card small {
-  color: #b84800;
+  color: var(--accent-bronze-dark);
   font-size: 11px;
   font-weight: 700;
 }
@@ -134,5 +134,5 @@
 }
 
 :host-context(.lp-banda) .price-disclaimer {
-  color: #566679;
+  color: var(--text-muted);
 }

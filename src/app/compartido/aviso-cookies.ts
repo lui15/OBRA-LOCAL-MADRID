@@ -131,7 +131,7 @@ import { ConsentimientoService } from './consentimiento.service';
       border-radius: 20px;
       background: #fff;
       box-shadow: 0 30px 80px -20px rgba(7, 20, 38, 0.65);
-      color: #4b5c70;
+      color: var(--text-secondary);
       font-size: 15.5px;
       line-height: 1.6;
       animation: subir 0.3s ease-out;
@@ -176,7 +176,7 @@ import { ConsentimientoService } from './consentimiento.service';
       padding: 4px 0;
       border: 0;
       background: none;
-      color: #b84800;
+      color: var(--accent-bronze-dark);
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -220,7 +220,7 @@ import { ConsentimientoService } from './consentimiento.service';
       font-weight: 700;
     }
     .aviso-detalles a {
-      color: #b84800;
+      color: var(--accent-bronze-dark);
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 2px;
@@ -248,7 +248,7 @@ import { ConsentimientoService } from './consentimiento.service';
     }
     button:focus-visible,
     a:focus-visible {
-      outline: 3px solid #b84800;
+      outline: 3px solid var(--accent-bronze-dark);
       outline-offset: 2px;
     }
     .aviso-pie {

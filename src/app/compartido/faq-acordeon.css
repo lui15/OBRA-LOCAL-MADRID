@@ -25,16 +25,16 @@
   justify-content: space-between;
   gap: 18px;
   padding: 20px 0;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
   transition: color 0.2s ease;
 }
 
 .faq-item summary:hover {
-  color: var(--orange);
+  color: var(--accent-bronze-dark);
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -43,7 +43,7 @@
 
 .faq-item summary span {
   flex: 0 0 auto;
-  color: var(--orange);
+  color: var(--accent-bronze);
   font-size: 22px;
   transition: transform 0.35s var(--ease-spring);
 }
@@ -55,9 +55,9 @@
 .faq-item p {
   margin: 0;
   padding: 0 20px 20px 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .faq-item[open] p {
@@ -70,13 +70,13 @@
 }
 
 .faq-enlace a {
-  color: var(--navy);
-  font-weight: 700;
+  color: var(--text-primary);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
 .faq-enlace a:hover {
-  color: var(--orange);
+  color: var(--accent-bronze-dark);
 }

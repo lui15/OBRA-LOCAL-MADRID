@@ -29,22 +29,22 @@ import type { Miga } from '../landing/fichas';
       gap: 4px 8px;
       margin: 0;
       padding: 0;
-      color: var(--muted);
+      color: var(--migas-color, var(--muted));
       font-size: 12px;
       list-style: none;
     }
     li + li::before {
       content: '›';
       margin-right: 8px;
-      color: #93a1b1;
+      color: var(--migas-sep, #93a1b1);
     }
     a {
-      color: var(--navy);
+      color: var(--migas-link, var(--navy));
       font-weight: 600;
       transition: color 0.2s ease;
     }
     a:hover {
-      color: var(--orange-dark);
+      color: var(--migas-link-hover, var(--orange-dark));
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

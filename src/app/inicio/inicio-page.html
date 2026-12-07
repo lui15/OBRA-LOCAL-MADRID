@@ -1,106 +1,500 @@
-<section class="hero" id="inicio" data-ubicacion="hero">
-  <div class="container hero-grid">
-    <div class="hero-content" appReveal>
-      <span class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        {{ pagina.kicker }}
-      </span>
-
-      <h1>{{ pagina.h1.antes }}<br /><span>{{ pagina.h1.resaltado }}</span></h1>
-
-      <ul class="hero-precios" aria-label="Precios de partida">
-        @for (m of masPedidos; track m.ruta) {
-          <li>
-            <a [routerLink]="m.ruta">
-              <span>{{ m.trabajo }}</span>
-              <strong>desde {{ cifra(m.desde) }} {{ m.unidad }}</strong>
-            </a>
-          </li>
-        }
-      </ul>
-
-      <div class="hero-actions">
-        <a class="button button-orange" routerLink="/calculadora-reforma/">
-          Calcular mi reforma <span aria-hidden="true">↗</span>
-        </a>
-
-        <a class="button button-outline" [href]="whatsapp" target="_blank" rel="noopener">
-          <app-icono nombre="whatsapp" /> WhatsApp
-        </a>
-      </div>
-
-      <div class="hero-benefits">
-        <span>✓ Presupuesto cerrado por escrito</span>
-        <span>✓ Un único interlocutor</span>
-        <span>✓ Madrid y alrededores</span>
-      </div>
-
-      <app-revision [fecha]="fecha" />
-    </div>
-
-    <div class="hero-image" appReveal>
-      <img
-          src="/images/hero-reforma.webp"
-          [attr.srcset]="srcsetHero"
-          sizes="(max-width: 720px) 100vw, 540px"
-          alt="Interior de una vivienda reformada en Madrid"
-          width="1200"
-          height="816"
+<!-- 1. HERO ESTILO LUJO (marco oscuro #1B1B19 + tarjeta redondeada 22px + Ken Burns + 3D + carrusel frosted-glass) -->
+<div class="hero-frame" (document:keydown.escape)="tourOpen() && closeCinemaTour()">
+  <div class="hero-shell">
+    <section
+      class="hero-card"
+      id="inicio"
+      data-ubicacion="hero"
+      aria-label="Presentación de ObraLocal Madrid"
+      [style.transform]="heroCardTransform()"
+      (mousemove)="onHeroMouseMove($event)"
+      (mouseleave)="resetHero3D()"
+    >
+      <div class="hero-card__bg-wrap" [style.transform]="heroBgTransform()">
+        <img
+          [src]="heroBgSrc()"
+          [alt]="heroBgAlt()"
+          class="hero-card__bg"
+          [class.is-fading]="heroBgFading()"
+          width="1600"
+          height="900"
           fetchpriority="high"
         />
+      </div>
+      <div class="hero-card__scrim" aria-hidden="true"></div>
 
-      <div class="hero-image-label">
-        <span class="label-icon">⌂</span>
-        <div>
-          <strong>ObraLocal Madrid</strong>
-          <small>Tu proyecto, en buenas manos</small>
+      <!-- Bloque central superior -->
+      <div class="hero-center" [style.transform]="heroCenterTransform()">
+        <h1 class="hero-h1">Reformas en Madrid, sin sorpresas</h1>
+        <p class="hero-sub">
+          Baños, cocinas, pladur y reformas integrales con presupuesto cerrado por escrito.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/calculadora-reforma/" class="btn-hero-dark">
+            Calcular mi reforma
+          </a>
+          <button type="button" class="btn-hero-tour" (click)="openCinemaTour()">
+            <span class="btn-hero-tour__dot" aria-hidden="true"></span>
+            <span>Ver recorrido 3D</span>
+          </button>
         </div>
       </div>
 
-      <div class="hero-floating">
-        <span class="floating-check">✓</span>
-        <div>
-          <strong>Presupuesto cerrado</strong>
-          <small>Por escrito, antes de empezar</small>
+      <!-- Carrusel continuo frosted-glass de 7 reformas en la base del hero -->
+      <div class="hero-dock" id="precios" [style.transform]="heroDockTransform()">
+        <div class="hero-carousel-head">
+          <span class="hero-carousel-head__label">
+            <span class="hero-carousel-head__dot" aria-hidden="true"></span>
+            Nuestras reformas en Madrid · Pulsa para ver en pantalla
+          </span>
+          <a routerLink="/calculadora-reforma/" class="hero-carousel-head__link">
+            Presupuesto cerrado →
+          </a>
         </div>
+
+        <div class="hero-carousel" aria-label="Carrusel de reformas en Madrid">
+          <div class="hero-carousel__track">
+            <!-- Set 1 -->
+            @for (item of heroReformas; track item.id) {
+              <div
+                class="reform-card"
+                [class.is-active]="activeReformId() === item.id"
+                role="button"
+                tabindex="0"
+                (click)="selectHeroReform(item)"
+                (keydown.enter)="selectHeroReform(item)"
+                (keydown.space)="$event.preventDefault(); selectHeroReform(item)"
+              >
+                <div class="reform-card__thumb-wrap">
+                  <img [src]="item.src" [alt]="item.title" class="reform-card__thumb" loading="lazy" decoding="async" />
+                </div>
+                <div class="reform-card__body">
+                  <span class="reform-card__tag">{{ item.tag }}</span>
+                  <div class="reform-card__title">{{ item.title }}</div>
+                  <div class="reform-card__desc">{{ item.desc }}</div>
+                </div>
+                <a
+                  [routerLink]="item.ruta"
+                  class="reform-card__calc"
+                  (click)="$event.stopPropagation()"
+                  [attr.aria-label]="'Ver detalles de ' + item.title"
+                  [title]="'Ver ' + item.title"
+                >
+                  ↗
+                </a>
+              </div>
+            }
+
+            <!-- Set 2 (duplicado para bucle infinito fluido sin saltos) -->
+            @for (item of heroReformas; track 'dup-' + item.id) {
+              <div
+                class="reform-card"
+                [class.is-active]="activeReformId() === item.id"
+                aria-hidden="true"
+                (click)="selectHeroReform(item)"
+              >
+                <div class="reform-card__thumb-wrap">
+                  <img [src]="item.src" alt="" class="reform-card__thumb" loading="lazy" decoding="async" />
+                </div>
+                <div class="reform-card__body">
+                  <span class="reform-card__tag">{{ item.tag }}</span>
+                  <div class="reform-card__title">{{ item.title }}</div>
+                  <div class="reform-card__desc">{{ item.desc }}</div>
+                </div>
+                <a
+                  [routerLink]="item.ruta"
+                  class="reform-card__calc"
+                  tabindex="-1"
+                  (click)="$event.stopPropagation()"
+                >
+                  ↗
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 2. DECLARACIÓN EDITORIAL SOBRE MARFIL CÁLIDO #F2EDE4 -->
+<section class="editorial-section">
+  <div class="container editorial-grid">
+    <div appReveal>
+      <span class="kicker-label">Reformas en Madrid · 2026</span>
+      <div class="metrics-stack">
+        <div class="metric-box">
+          <div class="metric-box__num">100%</div>
+          <div class="metric-box__label">Presupuesto cerrado por escrito antes de empezar</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box__num">1</div>
+          <div class="metric-box__label">Único interlocutor de principio a fin de la obra</div>
+        </div>
+      </div>
+      <div class="editorial-revision">
+        <app-revision [fecha]="fecha" />
+      </div>
+    </div>
+
+    <div appReveal>
+      <h2 class="editorial-headline">
+        Reformamos tu vivienda o local con <span class="accent">calendario cerrado</span>, materiales claros y trato directo en obra.
+      </h2>
+      <p class="editorial-copy">
+        Tu solicitud nos llega solo a nosotros: no la repartimos entre cinco empresas ni te llamarán desconocidos. Visitamos el espacio sin compromiso en Madrid y alrededores, te orientamos en materiales y te entregamos un desglose por partidas claro.
+      </p>
+      <div class="editorial-actions">
+        <a routerLink="/calculadora-reforma/" class="link-arrow">
+          Calcular precios orientativos <span aria-hidden="true">→</span>
+        </a>
+        <button
+          type="button"
+          class="button button-ink"
+          (click)="presupuesto.abrir(pagina.servicioFormulario, 'editorial')"
+        >
+          Pedir presupuesto cerrado <span>↗</span>
+        </button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Así trabajamos, justo después del bloque principal -->
-<app-asi-trabajamos />
-
-<!-- Opiniones, pronto -->
-<app-bloque-opiniones [opiniones]="opiniones" [carrusel]="true" />
-
-<app-garantias />
-
-<section class="section services-section" id="servicios">
+<!-- 3. ESPECIALIDADES CON INCLINACIÓN 3D -->
+<section class="specialties-section" id="servicios">
   <div class="container">
-    <div class="section-heading" appReveal>
-      <span class="eyebrow">NUESTROS SERVICIOS</span>
-      <h2>¿Qué quieres renovar?</h2>
+    <div class="section-head" appReveal>
+      <div>
+        <span class="kicker-label">Especialidades y precios 2026</span>
+        <h2 class="section-title">Qué reformamos en Madrid</h2>
+      </div>
+      <a routerLink="/precios/" class="link-arrow">Ver precios orientativos →</a>
+    </div>
+
+    <div class="specialties-grid">
+      <!-- Card 1 -->
+      <article
+        class="spec-card spec-card--featured"
+        (mousemove)="onSpecMouseMove($event)"
+        (mouseleave)="resetSpec3D($event)"
+      >
+        <div class="spec-card__glare" aria-hidden="true"></div>
+        <a routerLink="/reformas-integrales-madrid/" class="spec-card__media">
+          <img src="/images/reformas-integrales.webp" alt="Reforma integral de vivienda en Madrid" loading="lazy" decoding="async" />
+          <span class="spec-card__badge">8–12 semanas (70–80 m²)</span>
+        </a>
+        <div class="spec-card__body">
+          <div>
+            <h3 class="spec-card__title">
+              <a routerLink="/reformas-integrales-madrid/">Reformas integrales</a>
+            </h3>
+            <p class="spec-card__desc">
+              Viviendas y locales completos: demolición, albañilería, electricidad, fontanería, suelos, carpintería y pintura coordinados bajo un único responsable.
+            </p>
+          </div>
+          <div class="spec-card__prices">
+            <div class="spec-price-row"><span>Calidad básica</span><strong>450–650 €/m²</strong></div>
+            <div class="spec-price-row"><span>Calidad media (más pedida)</span><strong>650–850 €/m²</strong></div>
+            <div class="spec-price-row"><span>Calidad alta</span><strong>850–1.200 €/m²</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article
+        class="spec-card"
+        (mousemove)="onSpecMouseMove($event)"
+        (mouseleave)="resetSpec3D($event)"
+      >
+        <div class="spec-card__glare" aria-hidden="true"></div>
+        <a routerLink="/reforma-cocinas-madrid/" class="spec-card__media">
+          <img src="/images/cocina-abierta.webp" alt="Reforma de cocina abierta y baño en Madrid" loading="lazy" decoding="async" />
+          <span class="spec-card__badge">2–4 semanas</span>
+        </a>
+        <div class="spec-card__body">
+          <div>
+            <h3 class="spec-card__title">
+              <a routerLink="/reforma-cocinas-madrid/">Cocinas y baños</a>
+            </h3>
+            <p class="spec-card__desc">
+              Renovación de alicatados, fontanería, electricidad, muebles, encimeras o cambio rápido de bañera por plato de ducha.
+            </p>
+          </div>
+          <div class="spec-card__prices">
+            <div class="spec-price-row"><span>Baño completo (4–6 m²)</span><strong>5.500–10.000 €</strong></div>
+            <div class="spec-price-row"><span>Bañera por plato de ducha</span><strong>1.000–2.200 €</strong></div>
+            <div class="spec-price-row"><span>Cocina (8–12 m², sin electr.)</span><strong>8.000–18.000 €</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article
+        class="spec-card"
+        (mousemove)="onSpecMouseMove($event)"
+        (mouseleave)="resetSpec3D($event)"
+      >
+        <div class="spec-card__glare" aria-hidden="true"></div>
+        <a routerLink="/pladur-madrid/" class="spec-card__media">
+          <img src="/images/pladur.webp" alt="Tabiquería de pladur, pintura y albañilería en Madrid" loading="lazy" decoding="async" />
+          <span class="spec-card__badge">Oficios directos</span>
+        </a>
+        <div class="spec-card__body">
+          <div>
+            <h3 class="spec-card__title">
+              <a routerLink="/pladur-madrid/">Pladur, pintura y albañilería</a>
+            </h3>
+            <p class="spec-card__desc">
+              Tabiques y falsos techos de pladur, quitar gotelé y alisar paredes, pintura plástica, solados y reparaciones de obra.
+            </p>
+          </div>
+          <div class="spec-card__prices">
+            <div class="spec-price-row"><span>Tabique / techo pladur</span><strong>30–55 €/m²</strong></div>
+            <div class="spec-price-row"><span>Quitar gotelé, alisar y pintar</span><strong>14–22 €/m²</strong></div>
+            <div class="spec-price-row"><span>Pintura piso 80 m²</span><strong>1.400–2.600 €</strong></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BLOQUE OSCURO #1B1B19 DE 4 PASOS -->
+<section class="process-wrap" aria-labelledby="processTitle">
+  <div class="process-block">
+    <div class="process-head">
+      <div>
+        <span class="kicker-label kicker-label--light">Cómo trabajamos</span>
+        <h2 class="section-title section-title--light" id="processTitle">
+          Sin llamadas de cinco empresas a la vez.<br />Te atendemos nosotros.
+        </h2>
+      </div>
       <p>
-        Explora los trabajos, los puntos importantes para presupuestar y sus precios de
-        referencia.
+        Un proceso ordenado desde la primera medición hasta la limpieza final, con una sola persona de contacto durante toda la obra.
       </p>
     </div>
 
-    <div class="service-grid">
-      @for (servicio of servicios; track servicio.numero) {
-        <app-tarjeta-servicio [servicio]="servicio" />
-      }
+    <div class="process-grid">
+      <article class="step-card">
+        <span class="step-card__num">01 / CONTACTO</span>
+        <h3 class="step-card__title">Pides presupuesto</h3>
+        <p class="step-card__text">
+          Nos cuentas tu reforma en un minuto, calculando una estimación aquí o escribiéndonos directo por WhatsApp.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-card__num">02 / ATENCIÓN DIRECTA</span>
+        <h3 class="step-card__title">Te respondemos nosotros</h3>
+        <p class="step-card__text">
+          Tu solicitud nos llega solo a nosotros. No la repartimos entre varias empresas, así que nadie más te va a llamar ni escribir.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-card__num">03 / MEDICIÓN REAL</span>
+        <h3 class="step-card__title">Visita sin compromiso y presupuesto ajustado</h3>
+        <p class="step-card__text">
+          Vamos a ver el espacio en Madrid o alrededores, te orientamos sobre materiales y te entregamos un presupuesto detallado por escrito.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-card__num">04 / EJECUCIÓN</span>
+        <h3 class="step-card__title">Contigo en cada paso</h3>
+        <p class="step-card__text">
+          Trato cercano y ordenado, con una sola persona de contacto durante toda la obra, desde el primer día hasta la entrega.
+        </p>
+      </article>
     </div>
   </div>
 </section>
 
-<app-bloque-confianza />
+<!-- 5. OPINIONES DE CLIENTES -->
+<app-bloque-opiniones [opiniones]="opiniones" [carrusel]="true" />
 
-<app-proceso-trabajo />
+<!-- 6. PREGUNTAS FRECUENTES -->
+<section class="faq-section">
+  <div class="container faq-layout">
+    <div appReveal>
+      <span class="kicker-label">Dudas frecuentes</span>
+      <h2 class="section-title">Lo que todo propietario pregunta antes de empezar</h2>
+      <p class="faq-intro">
+        Precios transparentes para Madrid en 2026. Si tienes dudas sobre tu vivienda o comunidad, consúltanos sin compromiso.
+      </p>
+      <a routerLink="/preguntas-frecuentes/" class="link-arrow">Ver todas las preguntas →</a>
+    </div>
 
-<app-bloque-calculadora />
+    <div>
+      <app-faq-acordeon [faqs]="preguntas" />
+    </div>
+  </div>
+</section>
 
+<!-- 7. BANNER PANORÁMICO FINAL + CALCULADORA RÁPIDA INTERACTIVA -->
+<section class="calc-wrap" id="calculadora" aria-labelledby="calcTitle">
+  <div class="calc-banner">
+    <img src="/images/piso-reformado.webp" alt="Piso reformado en Madrid" class="calc-banner__bg" loading="lazy" decoding="async" />
+    <div class="calc-banner__scrim" aria-hidden="true"></div>
+
+    <div class="calc-banner__inner">
+      <div>
+        <span class="kicker-label kicker-label--light">Calculadora orientativa 2026</span>
+        <h2 class="section-title section-title--light" id="calcTitle">
+          Calcula el rango real de tu reforma en Madrid
+        </h2>
+        <p class="calc-banner__lead">
+          Estimación basada en nuestros precios por partida y m² para 2026 (IVA incluido). Cuando veamos tu vivienda cerramos el presupuesto exacto por escrito.
+        </p>
+        <ul class="calc-banner__checks">
+          <li>✓ Te atendemos solo nosotros</li>
+          <li>✓ Visita sin compromiso en Madrid y alrededores</li>
+          <li>✓ Sin datos personales obligatorios para calcular</li>
+        </ul>
+        <div class="calc-banner__links">
+          <button
+            type="button"
+            class="button button-claro"
+            (click)="presupuesto.abrir(pagina.servicioFormulario, 'banner_final')"
+          >
+            Solicitar visita y presupuesto <span>↗</span>
+          </button>
+          <a routerLink="/calculadora-reforma/" class="calc-banner__full-link">
+            Abrir calculadora completa →
+          </a>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <div class="calc-row">
+          <label class="calc-label" for="calcM2">
+            <span>Superficie de la vivienda</span>
+            <strong>{{ calcM2() }} m²</strong>
+          </label>
+          <input
+            type="range"
+            id="calcM2"
+            class="calc-range"
+            min="25"
+            max="180"
+            step="5"
+            [value]="calcM2()"
+            (input)="onM2Input($event)"
+          />
+        </div>
+
+        <div class="calc-row">
+          <span class="calc-label"><span>Alcance de la reforma</span></span>
+          <div class="calc-pills">
+            <button
+              type="button"
+              class="calc-chip"
+              [class.is-selected]="calcScope() === 'parcial'"
+              (click)="calcScope.set('parcial')"
+            >
+              Por estancias
+            </button>
+            <button
+              type="button"
+              class="calc-chip"
+              [class.is-selected]="calcScope() === 'integral'"
+              (click)="calcScope.set('integral')"
+            >
+              Reforma integral (con tabiques)
+            </button>
+          </div>
+        </div>
+
+        @if (calcScope() === 'parcial') {
+          <div class="calc-row">
+            <span class="calc-label"><span>Estancias / trabajos</span></span>
+            <div class="calc-pills">
+              <button
+                type="button"
+                class="calc-chip"
+                [class.is-selected]="calcCocina()"
+                (click)="calcCocina.set(!calcCocina())"
+              >
+                Cocina
+              </button>
+              <button
+                type="button"
+                class="calc-chip"
+                [class.is-selected]="calcBano()"
+                (click)="calcBano.set(!calcBano())"
+              >
+                1 Baño completo
+              </button>
+              <button
+                type="button"
+                class="calc-chip"
+                [class.is-selected]="calcPintura()"
+                (click)="calcPintura.set(!calcPintura())"
+              >
+                Pintura
+              </button>
+              <button
+                type="button"
+                class="calc-chip"
+                [class.is-selected]="calcSuelos()"
+                (click)="calcSuelos.set(!calcSuelos())"
+              >
+                Suelos
+              </button>
+            </div>
+          </div>
+        }
+
+        <div class="calc-row">
+          <span class="calc-label"><span>Gama de materiales</span></span>
+          <div class="calc-pills">
+            <button
+              type="button"
+              class="calc-chip"
+              [class.is-selected]="calcQuality() === 'basica'"
+              (click)="calcQuality.set('basica')"
+            >
+              Básica
+            </button>
+            <button
+              type="button"
+              class="calc-chip"
+              [class.is-selected]="calcQuality() === 'media'"
+              (click)="calcQuality.set('media')"
+            >
+              Media
+            </button>
+            <button
+              type="button"
+              class="calc-chip"
+              [class.is-selected]="calcQuality() === 'alta'"
+              (click)="calcQuality.set('alta')"
+            >
+              Alta
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result__range">{{ calcSummary().range }}</div>
+          <div class="calc-result__meta">{{ calcSummary().meta }}</div>
+          <a
+            [href]="calcSummary().whatsappHref"
+            target="_blank"
+            rel="noopener"
+            class="calc-cta"
+          >
+            <app-icono nombre="whatsapp" />
+            Enviar esta estimación por WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TRABAJOS Y ZONAS EN MADRID (enlazado interno preservado) -->
 <section class="section bloque-portada" id="trabajos">
   <div class="container">
     <div class="section-heading" appReveal>
@@ -133,7 +527,7 @@
   </div>
 </section>
 
-<!-- Contenido propio de cada URL -->
+<!-- Contenido editorial SEO propio de la portada -->
 <section class="section seo-section" id="informacion">
   <div class="container">
     <div class="seo-head" appReveal>
@@ -144,17 +538,17 @@
 
     <ul class="seo-puntos">
       @for (punto of seccion.lista; track punto) {
-          <li>{{ punto }}</li>
-        }
+        <li>{{ punto }}</li>
+      }
     </ul>
 
     <div class="seo-bloques">
       @for (bloque of seccion.subsecciones; track bloque.titulo) {
-          <article class="seo-bloque">
-        <h3>{{ bloque.titulo }}</h3>
-        <p>{{ bloque.texto }}</p>
-      </article>
-        }
+        <article class="seo-bloque">
+          <h3>{{ bloque.titulo }}</h3>
+          <p>{{ bloque.texto }}</p>
+        </article>
+      }
     </div>
 
     <button
@@ -174,15 +568,77 @@
       <strong>También te puede interesar</strong>
       <ul>
         @for (otra of otrasPaginas; track otra.path) {
-              <li>
-          <a [routerLink]="'/' + otra.path">{{ otra.etiqueta }}</a>
-        </li>
-            }
+          <li>
+            <a [routerLink]="'/' + otra.path">{{ otra.etiqueta }}</a>
+          </li>
+        }
       </ul>
     </nav>
   </div>
 </section>
 
-<app-faq-seccion [faqs]="preguntas" />
+<!-- 9. MODAL TOUR CINEMATOGRÁFICO 3D -->
+@if (tourOpen()) {
+  <div
+    class="cinema-modal is-open"
+    [class.is-paused]="!tourPlaying()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tourSceneTitle"
+  >
+    <div class="cinema-modal__top">
+      <div class="cinema-modal__badge">
+        <span class="btn-hero-tour__dot" aria-hidden="true"></span>
+        <span>Recorrido visual de obra terminada · 0{{ tourIdx() + 1 }} / 0{{ tourScenes.length }}</span>
+      </div>
+      <button type="button" class="cinema-modal__close" (click)="closeCinemaTour()">Cerrar ✕</button>
+    </div>
 
-<app-cta-presupuesto />
+    <div class="cinema-stage">
+      <img
+        [src]="currentScene().src"
+        [alt]="currentScene().title"
+        class="cinema-stage__img"
+        [class.is-fading]="tourImgFading()"
+      />
+      <div class="cinema-stage__scrim" aria-hidden="true"></div>
+      <div class="cinema-stage__caption">
+        <div>
+          <span class="cinema-stage__eyebrow">{{ currentScene().eyebrow }}</span>
+          <h3 class="cinema-stage__title" id="tourSceneTitle">{{ currentScene().title }}</h3>
+          <p class="cinema-stage__desc">{{ currentScene().desc }}</p>
+        </div>
+        <a routerLink="/calculadora-reforma/" class="cinema-stage__cta" (click)="closeCinemaTour()">
+          Calcular mi reforma →
+        </a>
+      </div>
+    </div>
+
+    <div class="cinema-modal__bottom">
+      <div class="cinema-progress-track">
+        <div class="cinema-progress-bar" [style.width.%]="tourProgress()"></div>
+      </div>
+      <div class="cinema-controls">
+        <div class="cinema-scenes">
+          @for (scene of tourScenes; track scene.eyebrow; let i = $index) {
+            <button
+              type="button"
+              class="cinema-pill"
+              [class.is-active]="tourIdx() === i"
+              (click)="goTourScene(i)"
+            >
+              0{{ i + 1 }} · {{ scene.eyebrow.split('·')[1].trim() }}
+            </button>
+          }
+        </div>
+        <div class="cinema-actions">
+          <button type="button" class="cinema-pill" (click)="prevTourScene()">← Anterior</button>
+          <button type="button" class="cinema-pill is-active" (click)="toggleTourPlay()">
+            {{ tourPlaying() ? 'Pausar' : 'Reanudar' }}
+          </button>
+          <button type="button" class="cinema-pill" (click)="nextTourScene()">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -41,7 +41,7 @@ import { Opinion } from '../datos/opiniones';
       border: 1px solid var(--line);
       border-radius: 18px;
       background: white;
-      box-shadow: 0 10px 30px rgba(9, 39, 70, 0.06);
+      box-shadow: 0 10px 30px rgba(26, 26, 24, 0.06);
     }
     .op-estrellas {
       display: flex;

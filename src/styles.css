@@ -7,15 +7,6 @@
 }
 
 @font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/montserrat-latin-800.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Igual para el texto: Arial con las medidas de Inter, para que los párrafos no cambien de líneas al cargar. */
-@font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('ArialMT');
   font-weight: 400 800;
@@ -26,32 +17,51 @@
   line-gap-override: 0%;
 }
 
-/* Mientras llega Montserrat: Arial ajustada a sus medidas, para que los títulos no salten al cambiar de fuente. */
-@font-face {
-  font-family: 'Montserrat Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
-  font-weight: 800;
-  font-style: normal;
-  size-adjust: 96.7%;
-  ascent-override: 100%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-}
-
-/* Tokens y estilos globales. Cada componente tiene su propio CSS. */
+/* Tokens y estilos globales: Sistema Lujo ObraLocal Madrid. */
 
 :root {
-  --navy: #10365f;
-  --navy-dark: #092746;
-  --orange: #f16a0a;
-  --orange-dark: #d95500;
-  --text: #172b42;
-  --muted: #68788b;
-  --line: #e3e9ef;
-  --surface: #f5f8fb;
+  /* Paleta Lujo ObraLocal */
+  --bg-frame: #1B1B19;
+  --bg-canvas: #F2EDE4;
+  --bg-surface: #FAF7F2;
+  --bg-ivory: #ECE7DE;
+  --bg-ivory-pill: #EAE5DC;
+  --bg-dark: #1B1B19;
+  --bg-dark-elevated: #242421;
+  --text-primary: #1A1A18;
+  --text-secondary: #57554F;
+  --text-muted: #78746C;
+  --text-on-dark: #F4EFE6;
+  --accent-bronze: #9E7856;
+  --accent-bronze-dark: #876344;
+  --accent-bronze-light: #C49D79;
+  --border-light: #E2DDD3;
+  --border-dark: rgba(255, 255, 255, 0.13);
+
+  /* Radios y sombras */
+  --radius-hero: 22px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-float: 0 24px 56px rgba(17, 17, 15, 0.22);
+  --shadow-card: 0 12px 32px rgba(26, 26, 24, 0.06);
+
+  /* Tipografía */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Alias de compatibilidad para componentes compartidos */
+  --navy: #1B1B19;
+  --navy-dark: #1B1B19;
+  --orange: #9E7856;
+  --orange-dark: #876344;
+  --text: #1A1A18;
+  --muted: #57554F;
+  --line: #E2DDD3;
+  --surface: #FAF7F2;
 
   /* Alto de la cabecera, normal y compacta */
-  --hh: 96px;
+  --hh: 88px;
   --hh-compacta: 72px;
 
   /* Curvas de animación */
@@ -84,9 +94,14 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #fff;
-  color: var(--text);
-  font-family: 'Inter', 'Inter Fallback', sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
 }
 
 button,
@@ -116,12 +131,12 @@ a {
 }
 
 ::selection {
-  color: #fff;
-  background: #1b365d;
+  color: var(--text-on-dark);
+  background: var(--bg-dark);
 }
 
 :focus-visible {
-  outline: 3px solid #e65100;
+  outline: 2.5px solid var(--accent-bronze);
   outline-offset: 3px;
 }
 
@@ -130,13 +145,12 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #ffb27d;
+  outline: 2.5px solid var(--accent-bronze-light);
   outline-offset: 3px;
 }
 
-/* El estado oculto solo se activa en el navegador (ver compartido/animaciones.ts) */
 .container {
-  width: min(1160px, calc(100% - 40px));
+  width: min(1220px, calc(100% - 40px));
   margin-inline: auto;
 }
 
@@ -145,17 +159,18 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 13px 20px;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
   text-align: center;
   transition:
-    transform 0.2s ease,
+    transform 0.2s var(--ease-out),
     background 0.2s ease,
     box-shadow 0.2s ease,
     border-color 0.2s ease,
@@ -180,10 +195,9 @@ textarea:focus-visible {
 }
 
 .button-orange {
-  color: #fff;
-  /* Naranja oscurecido: el texto blanco llega al contraste AA (4,7:1). El de marca (3,1:1) no. */
-  background: #c25100;
-  box-shadow: 0 7px 18px rgba(241, 106, 10, 0.16);
+  color: #FFFFFF;
+  background: var(--accent-bronze);
+  box-shadow: 0 10px 24px rgba(158, 120, 86, 0.24);
 }
 
 .button-orange::before {
@@ -193,7 +207,7 @@ textarea:focus-visible {
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.28) 50%,
     transparent 70%
   );
   transform: translateX(-120%);
@@ -202,8 +216,8 @@ textarea:focus-visible {
 }
 
 .button-orange:hover {
-  background: #a94600;
-  box-shadow: 0 9px 22px rgba(241, 106, 10, 0.24);
+  background: var(--accent-bronze-dark);
+  box-shadow: 0 12px 28px rgba(135, 99, 68, 0.3);
 }
 
 .button-orange:hover::before {
@@ -211,25 +225,26 @@ textarea:focus-visible {
 }
 
 .button-outline {
-  color: var(--navy);
-  border-color: #cbd6e2;
-  background: #fff;
+  color: var(--text-primary);
+  border-color: var(--border-light);
+  background: var(--bg-surface);
 }
 
 .button-outline:hover {
-  border-color: var(--navy);
-  background: #f7f9fc;
+  border-color: var(--accent-bronze);
+  background: var(--bg-ivory);
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  /* Texto pequeño: el naranja de marca no llega al contraste AA; este tono sí (5,2:1). */
-  color: #b84800;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
+  color: var(--accent-bronze-dark);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .eyebrow-dot {
@@ -237,7 +252,7 @@ textarea:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent-bronze);
 }
 
 .eyebrow-dot::after {
@@ -245,39 +260,39 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent-bronze);
   opacity: 0;
   animation: ringPulse 2.4s ease-out infinite;
 }
 
 .section {
-  padding: 88px 0;
+  padding: 84px 0;
 }
 
 .section-heading {
-  max-width: 710px;
-  margin: 0 auto 40px;
+  max-width: 740px;
+  margin: 0 auto 44px;
   text-align: center;
 }
 
 .section-heading h2 {
-  margin: 14px 0;
-  color: var(--navy-dark);
-  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 800;
-  letter-spacing: -1.3px;
-  line-height: 1.2;
+  margin: 12px 0 14px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
 }
 
 .section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .eyebrow-light {
-  color: #ffb17d;
+  color: var(--accent-bronze-light);
 }
 
 .reveal-ready .reveal:not(.is-visible) {
@@ -289,22 +304,21 @@ textarea:focus-visible {
 }
 
 @media (max-width: 720px) {
-.container {
+  .container {
     width: min(calc(100% - 28px), 560px);
   }
 
-.section {
-    padding: 62px 0;
+  .section {
+    padding: 58px 0;
   }
 
-.section-heading {
+  .section-heading {
     margin-bottom: 28px;
   }
 
-.section-heading h2 {
-    font-size: 29px;
+  .section-heading h2 {
+    font-size: 1.9rem;
   }
-
 }
 
 @keyframes revealUp {
@@ -348,23 +362,23 @@ textarea:focus-visible {
 }
 
 .button-ink {
-  color: #fff;
-  background: var(--navy-dark);
+  color: var(--text-on-dark);
+  background: var(--bg-dark);
 }
 
 .button-ink:hover {
-  background: var(--navy);
+  background: #2C2C28;
 }
 
 .button-claro {
-  border-color: rgba(255, 255, 255, 0.45);
-  color: #fff;
-  background: transparent;
+  border-color: rgba(244, 239, 230, 0.36);
+  color: var(--text-on-dark);
+  background: rgba(244, 239, 230, 0.08);
 }
 
 .button-claro:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(244, 239, 230, 0.16);
 }
 
 /* Entrada escalonada de las cabeceras de página */

@@ -7,7 +7,7 @@
 }
 
 .process-section {
-  background: #f5f8fb;
+  background: var(--bg-surface);
 }
 
 .process-track {
@@ -23,7 +23,7 @@
   left: 16%;
   right: 16%;
   height: 2px;
-  background: #dce5ee;
+  background: var(--border-light);
 }
 
 .process-line span {
@@ -49,10 +49,10 @@
   position: relative;
   z-index: 1;
   padding: 25px;
-  border: 1px solid #e4eaf0;
+  border: 1px solid var(--border-light);
   border-radius: 15px;
   background: white;
-  box-shadow: 0 7px 20px rgba(9, 39, 70, 0.035);
+  box-shadow: 0 7px 20px rgba(26, 26, 24, 0.035);
   transition:
     transform 0.4s var(--ease-out),
     box-shadow 0.35s ease,
@@ -63,8 +63,8 @@
   position: absolute;
   top: 19px;
   right: 22px;
-  color: #dce4ed;
-  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+  color: var(--bg-ivory);
+  font-family: var(--font-serif);
   font-size: 31px;
   font-weight: 800;
   transition: color 0.3s ease;
@@ -78,7 +78,7 @@
   margin-bottom: 24px;
   border-radius: 13px;
   color: var(--orange);
-  background: #fff0e6;
+  background: var(--bg-ivory);
   font-size: 23px;
   transition: transform 0.45s var(--ease-spring);
 }
@@ -192,7 +192,7 @@
 @media (hover: hover) and (pointer: fine) {
 .process-card:hover {
     border-color: #f6b88a;
-    box-shadow: 0 16px 34px rgba(9, 39, 70, 0.09);
+    box-shadow: 0 16px 34px rgba(26, 26, 24, 0.09);
     transform: translateY(-6px);
   }
 

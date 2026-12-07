@@ -14,7 +14,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   background: white;
-  box-shadow: 0 7px 24px rgba(9, 39, 70, 0.04);
+  box-shadow: 0 7px 24px rgba(26, 26, 24, 0.04);
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease,
@@ -22,8 +22,8 @@
 }
 
 .service-card:hover {
-  border-color: #d1dce7;
-  box-shadow: 0 15px 36px rgba(9, 39, 70, 0.09);
+  border-color: var(--accent-bronze);
+  box-shadow: 0 15px 36px rgba(26, 26, 24, 0.09);
 }
 
 .service-card-heading {
@@ -33,7 +33,7 @@
   gap: 15px;
   padding: 22px 26px;
   border-bottom: 1px solid var(--line);
-  background: #fbfcfe;
+  background: var(--bg-ivory);
 }
 
 .service-number {
@@ -44,7 +44,7 @@
   height: 42px;
   border-radius: 12px;
   color: var(--orange);
-  background: #fff0e6;
+  background: var(--bg-ivory);
   font-size: 13px;
   font-weight: 800;
 }
@@ -53,7 +53,7 @@
   flex: 1;
   margin: 0;
   color: var(--navy-dark);
-  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+  font-family: var(--font-serif);
   font-size: 21px;
   font-weight: 800;
 }
@@ -71,7 +71,7 @@
   min-height: 310px;
   max-height: 460px;
   object-fit: cover;
-  background: #edf1f5;
+  background: var(--bg-ivory);
   transition: filter 0.5s ease;
 }
 
@@ -136,7 +136,7 @@
   margin-top: 24px;
   padding: 16px;
   border-radius: 13px;
-  background: #f5f8fb;
+  background: var(--bg-surface);
 }
 
 .example-layout img {
@@ -251,7 +251,7 @@ li:nth-child(6) {
 
 .example-layout:hover img {
     transform: scale(1.03);
-    box-shadow: 0 10px 24px rgba(9, 39, 70, 0.18);
+    box-shadow: 0 10px 24px rgba(26, 26, 24, 0.18);
   }
 
 }

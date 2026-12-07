@@ -49,7 +49,7 @@ import { PresupuestoService } from '../presupuesto/presupuesto.service';
     h2 {
       margin: 12px 0 10px;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: clamp(28px, 3.4vw, 40px);
       font-weight: 800;
       letter-spacing: -1px;
@@ -84,7 +84,7 @@ import { PresupuestoService } from '../presupuesto/presupuesto.service';
       margin-bottom: 14px;
       border-radius: 50%;
       color: white;
-      background: #b84800;
+      background: var(--accent-bronze-dark);
       font-size: 18px;
       font-weight: 800;
     }
@@ -111,7 +111,7 @@ import { PresupuestoService } from '../presupuesto/presupuesto.service';
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      color: #b84800;
+      color: var(--accent-bronze-dark);
       font-weight: 700;
     }
   `,

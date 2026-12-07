@@ -170,27 +170,34 @@ const TITULOS: Record<TipoLegal, { titulo: string; path: string }> = {
   styles: `
     :host {
       display: block;
-      background: #fff;
+      background: var(--bg-canvas);
     }
     .legal {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 40px 24px 72px;
-      color: #092746;
-      line-height: 1.65;
+      color: var(--text-primary);
+      line-height: 1.7;
     }
     h1 {
-      margin: 24px 0 16px;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.15;
+      margin: 24px 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--text-primary);
     }
     h2 {
-      margin: 32px 0 8px;
-      font-size: 1.2rem;
+      margin: 34px 0 10px;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-primary);
     }
     p,
     ul {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
+      color: var(--text-secondary);
     }
     ul {
       padding-left: 20px;

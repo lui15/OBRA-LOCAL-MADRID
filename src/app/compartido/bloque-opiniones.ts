@@ -69,7 +69,7 @@ import { TarjetaOpinion } from './tarjeta-opinion';
     h2 {
       margin: 12px 0 8px;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: clamp(26px, 3vw, 36px);
       font-weight: 800;
       letter-spacing: -1px;
@@ -161,7 +161,7 @@ import { TarjetaOpinion } from './tarjeta-opinion';
       gap: 6px;
       min-height: 44px;
       margin-top: 6px;
-      color: #b84800;
+      color: var(--accent-bronze-dark);
       font-weight: 700;
     }
   `,

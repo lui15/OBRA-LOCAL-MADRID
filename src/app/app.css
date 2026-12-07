@@ -6,7 +6,7 @@
   overflow: clip;
   /* La cabecera es fija: su hueco no cambia al compactarse, así el contenido no salta. */
   padding-top: var(--hh);
-  background: #fff;
+  background: var(--bg-canvas);
 }
 
 main {
@@ -42,7 +42,7 @@ main:focus {
   inset: 0 0 auto;
   z-index: 120;
   height: 3px;
-  background: linear-gradient(90deg, var(--orange), #ffa05c);
+  background: linear-gradient(90deg, var(--accent-bronze), var(--accent-bronze-light));
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
@@ -84,10 +84,11 @@ main:focus {
     display: flex;
     gap: 6px;
     padding: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
-    background: rgba(9, 39, 70, 0.94);
-    box-shadow: 0 20px 40px -14px rgba(9, 39, 70, 0.65);
+    background: rgba(27, 27, 25, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px -14px rgba(17, 17, 15, 0.65);
     transition: transform 0.4s var(--ease-out);
   }
 

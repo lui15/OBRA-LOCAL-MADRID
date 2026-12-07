@@ -13,12 +13,18 @@ import { SeoService } from '../seo.service';
   standalone: true,
   imports: [Migas, RouterLink],
   template: `
+    <section class="pr-hero">
+      <div class="container pr-hero-card">
+        <app-migas [migas]="migas" />
+        <h1>Proyectos de <em>reformas</em> en Madrid</h1>
+        @if (publicados.length) {
+          <p class="intro">Obras que hemos terminado, con su barrio, superficie, plazo y precio.</p>
+        }
+      </div>
+    </section>
+
     <div class="container pagina">
-      <app-migas [migas]="migas" />
-      <h1>Proyectos de <em>reformas</em> en Madrid</h1>
-      @if (publicados.length) {
-        <p class="intro">Obras que hemos terminado, con su barrio, superficie, plazo y precio.</p>
-      } @else {
+      @if (!publicados.length) {
         <p class="aviso">
           BORRADOR: todavía no hay obras publicadas. Esta página no se prerenderiza ni aparece en el
           sitemap hasta que se publique la primera. Las entradas de abajo son ejemplos sin datos.

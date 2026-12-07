@@ -49,12 +49,14 @@
     </figure>
   </div>
 
-  <div class="container">
-    <ul class="lp-puntos rise" style="--i: 5">
-      @for (punto of pagina.puntos; track punto) {
-        <li>{{ punto }}</li>
-      }
-    </ul>
+  <div class="lp-puntos-wrap">
+    <div class="container">
+      <ul class="lp-puntos rise" style="--i: 5">
+        @for (punto of pagina.puntos; track punto) {
+          <li>{{ punto }}</li>
+        }
+      </ul>
+    </div>
   </div>
 </section>
 

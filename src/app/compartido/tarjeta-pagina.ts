@@ -61,7 +61,7 @@ import { FichaPagina, precioPrincipal, urlDePagina } from '../landing/fichas';
       display: block;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      background: #edf1f5;
+      background: var(--bg-ivory);
     }
     img {
       width: 100%;
@@ -78,19 +78,19 @@ import { FichaPagina, precioPrincipal, urlDePagina } from '../landing/fichas';
     h3 {
       margin: 0;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
     }
     .tp-resumen {
       flex: 1;
-      color: #566679;
+      color: var(--text-muted);
       font-size: 13px;
       line-height: 1.6;
     }
     .tp-precio {
-      color: #b84800;
+      color: var(--accent-bronze-dark);
       font-size: 14px;
       font-weight: 700;
     }

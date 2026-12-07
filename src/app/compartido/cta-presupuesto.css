@@ -4,18 +4,18 @@
 
 .final-cta h2 {
   margin: 14px 0;
-  color: var(--navy-dark);
-  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+  color: #FFFFFF;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 3vw, 40px);
-  font-weight: 800;
-  letter-spacing: -1.3px;
-  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .final-cta {
-  padding: 55px 0;
-  color: white;
-  background: var(--navy);
+  padding: 64px 0;
+  color: var(--text-on-dark);
+  background: var(--bg-dark);
 }
 
 .final-cta-inner {
@@ -32,15 +32,15 @@
 
 .final-cta p {
   margin: 0;
-  color: #cad7e4;
-  font-size: 13px;
+  color: rgba(244, 239, 230, 0.78);
+  font-size: 14px;
 }
 
 .final-cta .button-orange::after {
   content: '';
   position: absolute;
   inset: 0;
-  border: 2px solid #ffb27d;
+  border: 2px solid var(--accent-bronze-light);
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;

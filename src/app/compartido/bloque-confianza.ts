@@ -32,7 +32,7 @@ import { CONFIANZA } from '../datos/confianza';
     h2 {
       margin: 0 0 20px;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: clamp(22px, 2.4vw, 28px);
       font-weight: 800;
     }
@@ -57,7 +57,7 @@ import { CONFIANZA } from '../datos/confianza';
     }
     p {
       margin: 0;
-      color: #4b5c70;
+      color: var(--text-secondary);
       font-size: 14px;
       line-height: 1.6;
     }

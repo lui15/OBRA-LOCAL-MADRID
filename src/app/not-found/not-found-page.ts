@@ -27,33 +27,43 @@ import { SeoService } from '../seo.service';
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 24px;
+      padding: 40px 24px;
       text-align: center;
-      color: #092746;
+      color: var(--text-primary);
+      background: var(--bg-canvas);
     }
     .nf-code {
       margin: 0;
-      font-size: 4rem;
-      font-weight: 800;
-      color: #f16a0a;
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      font-weight: 500;
+      color: var(--accent-bronze);
+      line-height: 1;
     }
     h1 {
       margin: 0;
-      font-size: 1.6rem;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
     }
     p {
       margin: 0;
       max-width: 460px;
-      line-height: 1.6;
+      line-height: 1.65;
+      color: var(--text-secondary);
     }
     a {
       margin-top: 12px;
-      padding: 12px 22px;
+      padding: 12px 26px;
       border-radius: 999px;
-      background: #f16a0a;
-      color: #fff;
-      font-weight: 700;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      font-weight: 600;
       text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    a:hover {
+      background: var(--accent-bronze);
     }
   `,
 })

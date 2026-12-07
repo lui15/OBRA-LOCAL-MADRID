@@ -45,7 +45,7 @@ import { TarjetaOpinion } from './tarjeta-opinion';
     .lo-titulo {
       margin: 0 0 8px;
       color: var(--navy-dark);
-      font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+      font-family: var(--font-serif);
       font-size: clamp(26px, 3vw, 34px);
       font-weight: 800;
     }
@@ -81,9 +81,9 @@ import { TarjetaOpinion } from './tarjeta-opinion';
       font-weight: 500;
     }
     .lo-filtro button[aria-pressed='true'] {
-      border-color: #b84800;
+      border-color: var(--accent-bronze-dark);
       color: white;
-      background: #b84800;
+      background: var(--accent-bronze-dark);
     }
     .lo-filtro button[aria-pressed='true'] span {
       color: white;

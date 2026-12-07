@@ -2,29 +2,88 @@
   display: block;
 }
 
+.pr-hero {
+  padding: clamp(16px, 2.2vw, 24px) 0 clamp(24px, 3vw, 36px);
+  background: #1B1B19;
+  color: #F4EFE6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  --migas-color: rgba(244, 239, 230, 0.68);
+  --migas-sep: rgba(244, 239, 230, 0.38);
+  --migas-link: #F4EFE6;
+  --migas-link-hover: #C89D6C;
+}
+
+.pr-hero-card {
+  padding: clamp(26px, 3.6vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #22211E 0%, #181816 100%);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+}
+
+.pr-hero h1 {
+  margin: 18px 0 10px;
+  color: #F4EFE6;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.8vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.pr-hero h1 em {
+  color: #C89D6C;
+  font-style: italic;
+}
+
+.pr-hero .intro {
+  max-width: 62ch;
+  margin: 0;
+  color: rgba(244, 239, 230, 0.80);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
 .pagina {
-  padding-block: 32px 72px;
+  padding-block: 36px 72px;
 }
 
-h1 {
-  margin: 20px 0 12px;
-  color: var(--navy-dark);
-  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
-  font-size: clamp(28px, 3.6vw, 44px);
-  font-weight: 800;
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
 }
 
-h1 em {
-  color: var(--orange);
-  font-style: normal;
+.ficha div {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+dt {
+  color: #C89D6C;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 4px 0 0;
+  color: #F4EFE6;
+  font-weight: 700;
 }
 
 .aviso {
-  padding: 12px 16px;
-  border: 1px dashed #d98a4f;
-  border-radius: 10px;
-  background: #fff6ef;
-  color: #7a3b0e;
+  padding: 14px 18px;
+  border: 1px dashed var(--accent-bronze);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--accent-bronze-dark);
   font-size: 14px;
 }
 
@@ -42,8 +101,9 @@ h1 em {
   gap: 6px;
   padding-bottom: 14px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  background: var(--bg-surface);
 }
 
 .lista img,
@@ -57,29 +117,6 @@ h1 em {
 .lista strong,
 .lista span {
   padding-inline: 14px;
-}
-
-.ficha {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.ficha div {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-dt {
-  color: #566679;
-  font-size: 12px;
-}
-
-dd {
-  margin: 4px 0 0;
-  font-weight: 700;
 }
 
 .antes-despues {

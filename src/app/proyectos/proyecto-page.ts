@@ -14,18 +14,23 @@ import { SeoService } from '../seo.service';
   imports: [Migas, RouterLink],
   template: `
     @if (proyecto; as p) {
+      <section class="pr-hero">
+        <div class="container pr-hero-card">
+          <app-migas [migas]="migas" />
+          <h1>{{ p.titulo }}</h1>
+          <dl class="ficha">
+            <div><dt>Barrio</dt><dd>{{ p.barrio }}</dd></div>
+            <div><dt>Superficie</dt><dd>{{ p.m2 }}</dd></div>
+            <div><dt>Plazo</dt><dd>{{ p.plazo }}</dd></div>
+            <div><dt>Precio</dt><dd>{{ p.rangoPrecio }}</dd></div>
+          </dl>
+        </div>
+      </section>
+
       <div class="container pagina">
-        <app-migas [migas]="migas" />
         @if (!p.publicado) {
           <p class="aviso">BORRADOR: obra de ejemplo sin datos reales. No se publica.</p>
         }
-        <h1>{{ p.titulo }}</h1>
-        <dl class="ficha">
-          <div><dt>Barrio</dt><dd>{{ p.barrio }}</dd></div>
-          <div><dt>Superficie</dt><dd>{{ p.m2 }}</dd></div>
-          <div><dt>Plazo</dt><dd>{{ p.plazo }}</dd></div>
-          <div><dt>Precio</dt><dd>{{ p.rangoPrecio }}</dd></div>
-        </dl>
         @for (f of p.fotos; track f.despues) {
           <div class="antes-despues">
             <figure><img [src]="f.antes" [alt]="'Antes: ' + f.alt" width="800" height="600" /><figcaption>Antes</figcaption></figure>

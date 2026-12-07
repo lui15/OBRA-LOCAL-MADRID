@@ -13,7 +13,7 @@ import { ULTIMA_REVISION, mesYAnio } from '../datos/revision';
   styles: `
     .revision {
       margin: 14px 0 0;
-      color: #566679;
+      color: var(--revision-color, #566679);
       font-size: 12.5px;
       line-height: 1.5;
     }
