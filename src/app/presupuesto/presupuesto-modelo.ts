@@ -1,6 +1,6 @@
 /*
  * Lógica del formulario de presupuesto, sin Angular: tipos de obra, preguntas, precio orientativo,
- * resumen, mensaje de WhatsApp y registro para la Central. Los precios salen de datos/precios.ts.
+ * resumen y registro para la Central. Los precios salen de datos/precios.ts.
  */
 import {
   BANO_ALTA_HASTA,
@@ -187,6 +187,25 @@ export function explicacionCalidad(obra: IdObra | '', calidad: Calidad): string 
 export const CUANDO = ['Lo antes posible', '1–3 meses', 'Más de 3 meses', 'Solo me informo'];
 export const INMUEBLES = ['Vivienda', 'Local u oficina'];
 
+/** Cómo quiere que le contactemos: puede marcar una, varias o todas. */
+export type Contacto = 'whatsapp' | 'llamada' | 'correo';
+export const CONTACTOS: readonly { id: Contacto; nombre: string }[] = [
+  { id: 'whatsapp', nombre: 'WhatsApp' },
+  { id: 'llamada', nombre: 'Llamada' },
+  { id: 'correo', nombre: 'Correo' },
+];
+
+/** «WhatsApp, llamada y correo» · «llamada». */
+export function textoContacto(c: readonly Contacto[]): string {
+  const n = CONTACTOS.filter((x) => c.includes(x.id)).map((x) =>
+    x.id === 'whatsapp' ? x.nombre : x.nombre.toLowerCase(),
+  );
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : (n[0] ?? '');
+}
+
+/** El teléfono solo hace falta para WhatsApp o llamada. */
+export const pideTelefono = (c: readonly Contacto[]) => c.includes('whatsapp') || c.includes('llamada');
+
 /* ------------------------------------------------------------ estado del formulario */
 
 export interface DatosFormulario {
@@ -205,8 +224,8 @@ export interface DatosFormulario {
   /** Solo los 9 dígitos españoles; el prefijo +34 es fijo. */
   telefono: string;
   correo: string;
+  contacto: Contacto[];
   mensaje: string;
-  privacidad: boolean;
 }
 
 export function datosVacios(): DatosFormulario {
@@ -225,8 +244,8 @@ export function datosVacios(): DatosFormulario {
     nombre: '',
     telefono: '',
     correo: '',
+    contacto: [],
     mensaje: '',
-    privacidad: false,
   };
 }
 
@@ -262,18 +281,20 @@ export function erroresPaso(paso: number, d: DatosFormulario): Errores {
     if (p.metros.obligatorio && !d.metros) e.metros = 'Elige los metros aproximados.';
     if (p.extra && !d[p.extra.clave]) e[p.extra.clave] = 'Elige una opción.';
     if (!d.calidad) e.calidad = 'Elige una calidad.';
+    if (!d.tipoInmueble) e.tipoInmueble = 'Elige vivienda o local.';
   }
   if (paso === 2) {
     if (!d.zona.trim()) e.zona = 'Escribe el municipio o el barrio.';
     if (!d.cuando) e.cuando = 'Dinos cuándo quieres empezar.';
-    if (!d.tipoInmueble) e.tipoInmueble = 'Elige vivienda o local.';
-  }
-  if (paso === 3) {
     if (!d.nombre.trim()) e.nombre = 'Escribe tu nombre.';
-    if (!d.telefono.trim()) e.telefono = 'Escribe tu teléfono.';
-    else if (!telefonoValido(d.telefono)) e.telefono = 'Revisa el teléfono: son 9 cifras y empieza por 6, 7, 8 o 9.';
-    if (d.correo.trim() && !REGEX_CORREO.test(d.correo.trim())) e.correo = 'Revisa el correo o déjalo vacío.';
-    if (!d.privacidad) e.privacidad = 'Necesitamos que aceptes la política de privacidad.';
+    if (!d.contacto.length) e.contacto = 'Elige al menos una forma de contactarte.';
+    if (pideTelefono(d.contacto)) {
+      if (!d.telefono.trim()) e.telefono = 'Escribe tu teléfono.';
+      else if (!telefonoValido(d.telefono)) e.telefono = 'Revisa el teléfono: son 9 cifras y empieza por 6, 7, 8 o 9.';
+    }
+    const correo = d.correo.trim();
+    if (d.contacto.includes('correo') && !correo) e.correo = 'Escribe tu correo.';
+    else if (correo && !REGEX_CORREO.test(correo)) e.correo = 'Revisa el correo: parece incompleto.';
   }
   return e;
 }
@@ -412,26 +433,10 @@ export function resumen(d: DatosFormulario, notaInterna = ''): string {
   const l = lineasProyecto(d);
   const est = obraDe(d.obra) ? estimar(d) : null;
   if (est) l.push(`Precio orientativo (interno): ${est.corto}`);
-  if (d.mensaje.trim()) l.push(`Mensaje: ${d.mensaje.trim()}`);
+  if (d.mensaje.trim()) l.push(`Descripción: ${d.mensaje.trim()}`);
+  if (d.contacto.length) l.push(`Contactar por: ${textoContacto(d.contacto)}`);
   if (notaInterna.trim()) l.push(notaInterna.trim());
   return l.join('\n');
-}
-
-/** Mensaje de WhatsApp con lo que ya se ha rellenado. Sin precios: lo envía el cliente. */
-export function mensajeWhatsApp(d: DatosFormulario): string {
-  const obra = obraDe(d.obra);
-  const inicio = obra
-    ? `Hola, quiero pedir presupuesto para ${obra.nombre.toLowerCase()}.`
-    : 'Hola, quiero pedir presupuesto para una reforma.';
-  const resto = lineasProyecto(d).filter((x) => !x.startsWith('Trabajo:'));
-  if (d.nombre.trim()) resto.push(`Me llamo ${d.nombre.trim()}.`);
-  if (d.mensaje.trim()) resto.push(d.mensaje.trim());
-  return [inicio, ...resto].join('\n');
-}
-
-export function mensajeFotos(d: DatosFormulario): string {
-  const obra = obraDe(d.obra);
-  return `Hola, acabo de pedir presupuesto para ${obra ? obra.nombre.toLowerCase() : 'una reforma'}, os envío fotos`;
 }
 
 /* ------------------------------------------------------------ registro para la Central */
@@ -459,6 +464,8 @@ export function detalles(d: DatosFormulario, paginaOrigen: string, utm: Utm): Re
     zona: limpio(d.zona),
     tipoInmueble: limpio(d.tipoInmueble),
     cuando: limpio(d.cuando),
+    contacto: limpio(textoContacto(d.contacto)),
+    contactoPor: d.contacto,
     precioOrientativo: est?.corto ?? null,
     precioMinimo: est?.minimo ?? null,
     precioMaximo: est?.maximo ?? null,

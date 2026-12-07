@@ -528,7 +528,7 @@ export const PAGINAS_HUB: PaginaSeo[] = [
           {
             titulo: '4. A quién enviamos el presupuesto',
             texto:
-              'Tu nombre y tu teléfono, para escribirte por WhatsApp o llamarte. El correo y el apartado «Cuéntanos algo más» son opcionales. Usamos estos datos solo para gestionar tu solicitud, como explica nuestra política de privacidad.',
+              'Tu nombre y cómo prefieres que te contactemos: WhatsApp, llamada o correo (puedes marcar varias). La descripción es opcional. Usamos estos datos solo para gestionar tu solicitud, como explica nuestra política de privacidad.',
           },
         ],
       },

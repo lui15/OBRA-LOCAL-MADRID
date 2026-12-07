@@ -17,11 +17,13 @@ import { RouterLink } from '@angular/router';
 
 import { AnaliticaService } from '../compartido/analitica.service';
 import { CALIDADES, Calidad } from '../datos/precios';
-import { ENLACE_TELEFONO, NEGOCIO, enlaceWhatsApp } from '../datos/contacto';
+import { ENLACE_TELEFONO, NEGOCIO } from '../datos/contacto';
 import { FICHAS_PUBLICADAS } from '../landing/fichas';
 import { ZONAS } from '../datos/catalogo-servicios';
 import {
+  CONTACTOS,
   CUANDO,
+  Contacto,
   DatosFormulario,
   Errores,
   INMUEBLES,
@@ -34,14 +36,14 @@ import {
   estimar,
   explicacionCalidad,
   limpiarTelefono,
-  mensajeFotos,
-  mensajeWhatsApp,
   nombreCalidad,
   obraDe,
   obraDeServicio,
+  pideTelefono,
   resumen,
   telefonoCompleto,
   telefonoValido,
+  textoContacto,
   tramoPara,
   valorLead,
 } from './presupuesto-modelo';
@@ -60,8 +62,9 @@ interface Progreso {
 }
 
 /**
- * Formulario de presupuesto en 4 pasos, de lo fácil a lo personal: qué, cómo, dónde y cuándo,
- * y al final el contacto. En el móvil ocupa la pantalla con el botón principal fijo abajo.
+ * Formulario de presupuesto en 3 pasos, de lo fácil a lo personal: qué, cómo es, y al final dónde,
+ * cuándo y cómo quiere que le contactemos (WhatsApp, llamada o correo). WhatsApp no forma parte
+ * del envío: la solicitud va siempre a la Central. En el móvil ocupa la pantalla con el botón principal fijo abajo.
  */
 @Component({
   selector: 'app-presupuesto-wizard',
@@ -89,7 +92,7 @@ export class PresupuestoWizard implements OnDestroy {
   readonly errores = signal<Errores>({});
   readonly direccion = signal<'adelante' | 'atras'>('adelante');
   /** Nombre y teléfono con los que se envió, para la pantalla de éxito. */
-  readonly enviado = signal<{ nombre: string; telefono: string; fotos: string } | null>(null);
+  readonly enviado = signal<{ nombre: string; contacto: string } | null>(null);
 
   /** Campo trampa anti-spam: los usuarios no lo ven ni lo rellenan. */
   honeypot = '';
@@ -100,8 +103,9 @@ export class PresupuestoWizard implements OnDestroy {
    */
   private notaInterna = '';
 
-  readonly totalPasos = 4;
-  readonly titulos = ['¿Qué quieres reformar?', '¿Cómo es?', '¿Dónde y cuándo?', '¿A quién enviamos el presupuesto?'];
+  readonly totalPasos = 3;
+  readonly titulos = ['¿Qué quieres reformar?', '¿Cómo es?', '¿Dónde, cuándo y cómo te contactamos?'];
+  readonly contactos = CONTACTOS;
   readonly obras = OBRAS;
   readonly calidades = CALIDADES;
   readonly cuandoOpciones = CUANDO;
@@ -121,7 +125,8 @@ export class PresupuestoWizard implements OnDestroy {
     const o = this.datos().obra;
     return o ? PREGUNTAS[o] : null;
   });
-  readonly whatsapp = computed(() => enlaceWhatsApp(mensajeWhatsApp(this.datos())));
+  readonly pideTelefono = computed(() => pideTelefono(this.datos().contacto));
+  readonly pideCorreo = computed(() => this.datos().contacto.includes('correo'));
   readonly porcentaje = computed(() => Math.round(((this.paso() + 1) / this.totalPasos) * 100));
 
   private reducirMovimiento?: MediaQueryList;
@@ -285,6 +290,12 @@ export class PresupuestoWizard implements OnDestroy {
     }));
   }
 
+  /** Checks de contacto: uno, varios o todos. */
+  alternarContacto(id: Contacto): void {
+    const c = this.datos().contacto;
+    this.cambiar('contacto', c.includes(id) ? c.filter((x) => x !== id) : [...c, id]);
+  }
+
   calidadExplicada(id: Calidad): string {
     return explicacionCalidad(this.datos().obra, id);
   }
@@ -296,7 +307,7 @@ export class PresupuestoWizard implements OnDestroy {
       // Se muestra con el formato habitual si es válido.
       if (telefonoValido(d.telefono)) this.cambiar('telefono', telefonoCompleto(d.telefono).slice(4));
     }
-    const e = erroresPaso(3, this.datos())[clave];
+    const e = erroresPaso(2, this.datos())[clave];
     const tocado = clave === 'nombre' ? d.nombre : clave === 'telefono' ? d.telefono : d.correo;
     if (e && tocado.trim()) this.errores.update((x) => ({ ...x, [clave]: e }));
   }
@@ -357,7 +368,7 @@ export class PresupuestoWizard implements OnDestroy {
     const paginaOrigen = this.esNavegador ? window.location.pathname : '';
     const respuesta = {
       nombre: d.nombre.trim(),
-      telefono: telefonoCompleto(d.telefono),
+      telefono: pideTelefono(d.contacto) ? telefonoCompleto(d.telefono) : '',
       correo: d.correo.trim(),
       servicio: obraDe(d.obra)?.servicio ?? 'Reforma',
       zona: d.zona.trim(),
@@ -397,8 +408,7 @@ export class PresupuestoWizard implements OnDestroy {
   private mostrarExito(d: DatosFormulario): void {
     this.enviado.set({
       nombre: d.nombre.trim().split(/\s+/)[0],
-      telefono: telefonoCompleto(d.telefono),
-      fotos: enlaceWhatsApp(mensajeFotos(d)),
+      contacto: textoContacto(d.contacto),
     });
     this.estado.set('exito');
     this.borrarProgreso();
@@ -408,11 +418,6 @@ export class PresupuestoWizard implements OnDestroy {
   reintentar(): void {
     this.estado.set('formulario');
     void this.enviar();
-  }
-
-  /** Medición del botón de fotos. El clic general de WhatsApp lo mide AnaliticaService. */
-  medirFotos(): void {
-    this.analitica.evento('click_whatsapp_fotos', { ubicacion: 'formulario_exito' });
   }
 
   /* ======================= utilidades ======================= */
@@ -478,8 +483,7 @@ export class PresupuestoWizard implements OnDestroy {
   private guardarProgreso(p: Progreso): void {
     if (!this.esNavegador || !p.datos.obra) return;
     try {
-      // La casilla de privacidad no se guarda: se acepta en cada envío.
-      sessionStorage.setItem(CLAVE_PROGRESO, JSON.stringify({ ...p, datos: { ...p.datos, privacidad: false } }));
+      sessionStorage.setItem(CLAVE_PROGRESO, JSON.stringify(p));
     } catch {
       /* Sin almacenamiento (modo privado): el formulario funciona igual. */
     }
